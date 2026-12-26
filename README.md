@@ -15,6 +15,12 @@ The models were trained on 16,000 sentences using a Bag of Words representation.
 The browser app runs entirely on the client using exported weights. No API key,
 database, or backend service is required.
 
+## Technologies and topics
+
+`python` `pandas` `numpy` `nlp` `nltk` `machine-learning` `scikit-learn`
+`bag-of-words` `text-classification` `emotion-detection` `javascript`
+`html` `css`
+
 ## Run locally
 
 ### Quick start
