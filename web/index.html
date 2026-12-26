@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="EmotionSense detects joy, sadness, anger, love, fear, and surprise in English text.">
+<title>EmotionSense | Text Emotion Detector</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <p class="brand">EmotionSense</p>
+      <h1>How does this sentence feel?</h1>
+    </div>
+    <button id="theme" type="button">Dark mode</button>
+  </header>
+  <section class="panel performance" aria-labelledby="performance-title">
+    <h2 id="performance-title">Model accuracy</h2>
+    <table>
+      <thead>
+        <tr><th>Model</th><th>Test accuracy</th><th>In browser</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Logistic Regression</td><td>88.88%</td><td>Yes</td></tr>
+        <tr><td>SVM</td><td>82.25%</td><td>Training result</td></tr>
+        <tr><td>Naive Bayes</td><td>76.78%</td><td>Yes</td></tr>
+      </tbody>
+    </table>
+  </section>
+  <section class="panel">
+    <label for="text">Write an English sentence</label>
+    <textarea id="text" rows="3" placeholder="i feel so happy today"></textarea>
+    <div class="row">
+      <select id="model" aria-label="Model">
+        <option value="lr">Logistic Regression (88.88%)</option>
+        <option value="nb">Naive Bayes (76.78%)</option>
+      </select>
+      <button id="go" type="button">Detect emotion</button>
+    </div>
+    <div id="examples" class="row"></div>
+  </section>
+  <section class="panel" id="result" aria-live="polite" hidden>
+    <h2 id="verdict"></h2>
+    <div id="bars"></div>
+    <p id="words"></p>
+  </section>
+  <section class="panel" id="historyBox" hidden>
+    <h3>Recent sentences</h3>
+    <ul id="history"></ul>
+  </section>
+</main>
+<script src="model.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
